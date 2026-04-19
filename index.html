@@ -1,0 +1,190 @@
+<html>
+
+<head>
+
+<style>
+
+*{
+	margin:0;
+	padding:0;
+	border:0;
+	box-sizing:border-box;
+}
+
+/*flex point*/
+#wrapper,#animation-area,#animation-wrapper,.stars{
+	display:flex;
+	justify-content:center;
+	align-items:center;
+}
+
+/*absolute point*/
+.tree-rings,.stars{
+	position:absolute;
+}
+
+/*relative point*/
+#animation-wrapper{
+	position:relative;
+}
+
+/*no pointer events point*/
+
+
+/*overflow hidden point*/
+body,#wrapper{
+	overflow:hidden;
+}
+
+
+/*full  screen setup*/
+body,#wrapper{
+	height:100dvh;
+	width:100vw;
+}
+
+body{
+	background:black;
+}
+
+#wrapper{
+	background:transparent;
+	align-items:end;
+}
+
+#animation-area{
+	width:40vw;
+	height:40vw;
+	transform:rotateX(70deg) translateY(100%);
+	transform-style:preserve-3d;
+}
+
+#animation-wrapper{
+	width:100%;
+	height:100%;
+	border-radius:100%;
+	background-image:radial-gradient(black 10%,black 50%);
+	transform-style:preserve-3d;
+	animation:rotate 5s linear infinite;
+	animation-play-state:running;
+}
+
+.tree-rings{
+	border:.5vw dotted green;
+	border-radius:50%;
+	box-shadow:0 0 .8vw 0 white inset;
+}
+
+.stars{
+	width:20%;
+	height:20%;
+	color:white;
+	transform-style:preserve-3d;
+	text-shadow:0 0 1vw yellow;
+	font-size:300%;
+}
+
+#star-one{
+	transform:rotateX(90deg) rotateZ(180deg) translateY(-84vh);
+}
+
+#star-two{
+	transform:rotateX(90deg) rotateZ(180deg) translateY(-84vh) rotateY(90deg);
+}
+
+#tree{
+	width:0;
+	height:0;
+	border-top:1vw solid transparent;
+	border-left:1vw solid transparent;
+	border-right:1vw solid transparent;
+	border-bottom:1vw solid green;
+	filter:blur(1vw);
+	animation:treeRotate 5s linear infinite;
+}
+
+/*events & selectors*/
+
+.tree-rings:nth-child(even){
+	border:.5vw dotted red;
+}
+
+
+/*animations*/
+
+@keyframes rotate{
+0%{transform:rotateZ(0deg) scaleZ(1);}
+50%{transform:rotateZ(180deg) scaleZ(.9);}
+100%{transform:rotateZ(360deg) scaleZ(1);}
+}
+
+@keyframes treeRotate{
+0%{transform:rotateX(90deg) scaleY(47) rotateZ(180deg) translateY(-42%) rotateY(0deg);}
+100%{transform:rotateX(90deg) scaleY(47) rotateZ(180deg) translateY(-42%) rotateY(360deg);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div id="wrapper">
+
+<div id="animation-area">
+
+<div id="animation-wrapper">
+<li class="tree-rings" id="ring-one"></li>
+<li class="tree-rings" id="ring-two"></li>
+<li class="tree-rings" id="ring-three"></li>
+<li class="tree-rings" id="ring-four"></li>
+<li class="tree-rings" id="ring-five"></li>
+<li class="tree-rings" id="ring-six"></li>
+<li class="tree-rings" id="ring-seven"></li>
+<li class="tree-rings" id="ring-eight"></li>
+<li class="tree-rings" id="ring-nine"></li>
+<li class="tree-rings" id="ring-ten"></li>
+<li class="tree-rings" id="ring-eleven"></li>
+<li class="tree-rings" id="ring-twelve"></li>
+
+<li class="stars" id="star-one">⭐</li>
+<li class="stars" id="star-two">⭐</li>
+<li id="tree"></li>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+var treeRings = document.getElementsByClassName("tree-rings");
+var animationWrapper = document.getElementById("animation-wrapper");
+var tree = document.getElementById("tree");
+
+alert("click to toggle the animation:)")
+
+for(i=0;i<treeRings.length;i++){
+treeRings[i].style.width=50-(4*i)+"%";
+treeRings[i].style.height=50-(4*i)+"%";
+treeRings[i].style.transform="translateZ("+(7*i)+"vh)";
+}
+
+document.addEventListener('click', function() {
+if(animationWrapper.style.animationPlayState=="running"){
+animationWrapper.style.animationPlayState="paused";
+tree.style.animationPlayState="paused";
+} else {
+animationWrapper.style.animationPlayState="running";
+tree.style.animationPlayState="running";
+}
+});
+
+</script>
+
+</body>
+
+<html>
